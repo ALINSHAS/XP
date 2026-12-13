@@ -12,31 +12,38 @@ body {
     padding: 20px 30px;
 }
 
-/* XP logo */
 .navbar-brand {
     font-size: 28px;
     font-weight: bold;
     color: white !important;
 }
 
-/* Navbar links */
 .nav-link {
     color: #aaa !important;
     margin-right: 20px;
     font-size: 16px;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
     color: white !important;
 }
 
-/* Search */
-.search-form {
-    margin-left: 20px;
+/* Search + Dropdown */
+.search-wrapper {
+    position: relative;
+    margin-left: 0;
+}
+
+@media (min-width: 992px) {
+    .search-wrapper {
+        margin-left: 20px;
+    }
 }
 
 .search-bar {
     width: 280px;
+    max-width: 100%;
     height: 48px;
     border: none;
     outline: none;
@@ -46,18 +53,128 @@ body {
     padding-left: 20px;
 }
 
-/* Search placeholder */
 .search-bar::placeholder {
     color: #c0c0c0;
 }
 
-/* Carousel container */
+.search-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 360px;
+    max-width: 92vw;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #18181f;
+    border: 1px solid #2e2e38;
+    border-radius: 14px;
+    padding: 12px;
+    z-index: 1500;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.search-dropdown.open {
+    display: block;
+}
+
+.search-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #26bbff;
+    margin: 4px 6px 8px;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-item:hover {
+    background-color: #23232d;
+}
+
+.search-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.search-item-thumb {
+    width: 46px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background-color: #25252e;
+}
+
+.search-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-item-meta {
+    font-size: 12px;
+    color: #9b9ba6;
+}
+
+.search-add-btn {
+    background-color: #26bbff;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.search-add-btn:hover {
+    background-color: #5cd0ff;
+}
+
+/* Cart Button */
+.cart {
+    color: #b8b8bd;
+    font-size: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.cart:hover {
+    color: white;
+}
+
+.cart-count {
+    background-color: #26bbff;
+    color: #111;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Hero Carousel */
 .carousel-container {
     width: 94%;
     margin: 20px auto;
 }
 
-/* Carousel images */
 .carousel-item img {
     width: 100%;
     height: auto;
@@ -65,7 +182,7 @@ body {
     border-radius: 18px;
 }
 
-/* SUMMER SALE */
+/* Summer Sale Section */
 .sale-section {
     width: 94%;
     margin: 50px auto;
@@ -79,6 +196,7 @@ body {
     position: relative;
     overflow: hidden;
     border-radius: 16px;
+    flex-shrink: 0;
 }
 
 .summer-sale img {
@@ -86,6 +204,37 @@ body {
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.summer-sale::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 45%, rgba(0, 0, 0, 0.75));
+    pointer-events: none;
+}
+
+.sale-content {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    z-index: 2;
+}
+
+.sale-content button {
+    background-color: white;
+    color: #111;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sale-content button:hover {
+    background-color: #26bbff;
+    transform: translateY(-2px);
 }
 
 /* Right side games */
@@ -96,7 +245,6 @@ body {
     gap: 35px 40px;
 }
 
-/* Individual game */
 .game-card {
     display: flex;
     align-items: center;
@@ -104,6 +252,7 @@ body {
     min-width: 0;
     padding: 10px;
     border-radius: 10px;
+    cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
@@ -111,50 +260,22 @@ body {
     background-color: #19191e;
 }
 
-/* Game name */
 .game-card h4 {
     color: white;
     font-family: "Rajdhani", sans-serif;
     font-size: 22px;
     font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
-/* Game logo/image */
-.game-logo {
-    width: 72px;
-    height: 95px;
-    object-fit: cover;
-    border-radius: 5px;
-    flex-shrink: 0;
-}
-
-/* Cart */
-.cart {
-    color: #b8b8bd;
-    font-size: 22px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-.cart:hover {
-    color: white;
-}
-
-.cart i {
-    -webkit-text-stroke: 0.3px currentColor;
-}
-
-/* Game image */
 .game-card img {
     width: 80px;
     height: 100px;
-    object-fit: contain;
+    object-fit: cover;
+    border-radius: 6px;
     flex-shrink: 0;
 }
 
-/* Game information */
 .game-card p {
     color: white;
     margin-top: 8px;
@@ -166,60 +287,28 @@ body {
     margin-right: 8px;
 }
 
-/* Discount */
 .discount {
-    background-color: #20b8f5;
+    display: inline-block;
+    background-color: #26bbff;
     color: #111;
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-/* Game Banner Section */
-.game-banner-section {
-    width: 94%;
-    margin: 70px auto;
-}
-
-.section-title {
-    margin-bottom: 25px;
-}
-
-.section-title h2 {
-    color: white;
-    font-size: 28px;
-    margin-bottom: 5px;
-}
-
-.section-title p {
-    color: #888;
-    font-size: 16px;
-    margin: 0;
-}
-
-/* GAME BANNERS */
+/* Game Banners Carousel */
 #gameCarousel {
     width: 94%;
     margin: 50px auto;
 }
 
-#gameCarousel .row {
-    margin: 0;
-}
-
-#gameCarousel .col-6 {
-    padding: 0;
-}
-
-/* Banner */
 #gameCarousel .game-banner {
     position: relative;
     overflow: hidden;
     border-radius: 12px;
 }
 
-/* Banner image */
 #gameCarousel .game-banner img {
     width: 100%;
     height: auto;
@@ -228,7 +317,6 @@ body {
     transition: transform 0.3s ease;
 }
 
-/* Dark gradient at bottom */
 #gameCarousel .game-banner::after {
     content: "";
     position: absolute;
@@ -236,14 +324,10 @@ body {
     bottom: 0;
     width: 100%;
     height: 45%;
-    background: linear-gradient(
-        transparent,
-        rgba(0, 0, 0, 0.85)
-    );
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
     pointer-events: none;
 }
 
-/* Banner information */
 .banner-info {
     position: absolute;
     left: 20px;
@@ -256,14 +340,12 @@ body {
     gap: 8px;
 }
 
-/* Banner price */
 .banner-info .price {
     color: white;
     font-size: 20px;
     font-weight: bold;
 }
 
-/* Add to cart button */
 .banner-button {
     background-color: white;
     color: #111;
@@ -273,18 +355,18 @@ body {
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .banner-button:hover {
-    background-color: #ddd;
+    background-color: #26bbff;
 }
 
-/* Banner hover */
 #gameCarousel .game-banner:hover img {
     transform: scale(1.03);
 }
 
-/* UPCOMING GAMES */
+/* Upcoming Section */
 .upcoming-section {
     width: 94%;
     margin: 80px auto 0;
@@ -298,8 +380,13 @@ body {
     border-right: 1px solid #3a3a40;
 }
 
+.upcoming-column:first-child {
+    padding-left: 0;
+}
+
 .upcoming-column:last-child {
     border-right: none;
+    padding-right: 0;
 }
 
 .upcoming-column h2 {
@@ -317,6 +404,10 @@ body {
     padding: 10px;
     border-radius: 10px;
     transition: background-color 0.3s ease;
+}
+
+.upcoming-game[data-price] {
+    cursor: pointer;
 }
 
 .upcoming-game:hover {
@@ -353,8 +444,9 @@ body {
 .deal-price span {
     background-color: #26bbff;
     color: #111;
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: 20px;
+    font-weight: 700;
     margin-right: 8px;
 }
 
@@ -363,7 +455,30 @@ body {
     margin-right: 8px;
 }
 
-/* FOOTER */
+/* Toast Notification */
+.toast-msg {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: #1d1d24;
+    color: #fff;
+    border-left: 4px solid #26bbff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 2000;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-msg.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer */
 .footer {
     margin-top: 80px;
     padding: 55px 6% 20px;
@@ -450,7 +565,7 @@ body {
     .upcoming-column {
         border-right: none;
         border-bottom: 1px solid #3a3a40;
-        padding-bottom: 30px;
+        padding: 0 0 30px 0;
     }
 
     .footer-content {
@@ -466,10 +581,6 @@ body {
 @media (max-width: 600px) {
     .sale-games {
         grid-template-columns: 1fr;
-    }
-
-    #gameCarousel .col-6 {
-        width: 100%;
     }
 
     .upcoming-game {
